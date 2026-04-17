@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetPal — Pet Disease Diagnosis Expert System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ─── BACKGROUND BLOBS ──────────────────────────────── -->
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<!-- ─── HEADER ───────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-paw">🐾</span>
+      <span class="logo-text">Pet<em>Pal</em></span>
+      <span class="logo-badge">Expert System</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#diagnose">Diagnose</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="header-tagline">AI-Powered Pet Health</div>
+  </div>
+</header>
+
+<!-- ─── HERO ──────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🤖 AI Expert System</div>
+    <h1 class="hero-title">
+      Your Pet's Health,<br/>
+      <em>Decoded.</em>
+    </h1>
+    <p class="hero-subtitle">
+      Select your pet, describe the symptoms — PetPal's expert system identifies diseases
+      and provides tailored care suggestions instantly.
+    </p>
+    <a href="#diagnose" class="hero-cta">Start Diagnosis <span>→</span></a>
+    <div class="hero-stats">
+      <div class="stat"><span>34+</span> Diseases</div>
+      <div class="stat-div"></div>
+      <div class="stat"><span>6</span> Pet Types</div>
+      <div class="stat-div"></div>
+      <div class="stat"><span>94</span> Symptoms</div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hero-float-card c1">🐕 Canine Parvo<span class="sev critical">Critical</span></div>
+      <div class="hero-float-card c2">🐈 Upper Resp. Inf.<span class="sev moderate">Moderate</span></div>
+      <div class="hero-float-card c3">🦜 Aspergillosis<span class="sev moderate">Moderate</span></div>
+    </div>
+    <div class="hero-paw-print">🐾</div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ──────────────────────────────────── -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-label">Process</div>
+  <h2 class="section-title">How PetPal Works</h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">🐕</div>
+      <h3>Select Pet Type</h3>
+      <p>Choose from Dog, Cat, Bird, Rabbit, Fish, or Hamster to get species-specific diagnosis.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">🔍</div>
+      <h3>Pick Symptoms</h3>
+      <p>Browse suggested symptoms and select all that your pet is currently experiencing.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">🤖</div>
+      <h3>AI Diagnosis</h3>
+      <p>Our Random Forest ML model analyzes symptoms and returns ranked disease predictions.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-icon">💊</div>
+      <h3>Get Suggestions</h3>
+      <p>Receive actionable care advice and know whether to visit the vet immediately.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DIAGNOSIS TOOL ────────────────────────────────── -->
+<section class="diagnose-section" id="diagnose">
+  <div class="section-label">Diagnosis Tool</div>
+  <h2 class="section-title">Diagnose Your Pet</h2>
+  <p class="section-sub">Select at least 2 symptoms for the most accurate results.</p>
+
+  <div class="tool-container">
+
+    <!-- STEP 1: Pet Selection -->
+    <div class="tool-panel" id="panel-pet">
+      <div class="panel-header">
+        <span class="panel-step">Step 1</span>
+        <h3>Select Your Pet</h3>
+      </div>
+      <div class="pet-grid" id="pet-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- STEP 2: Symptoms -->
+    <div class="tool-panel" id="panel-symptoms" style="display:none;">
+      <div class="panel-header">
+        <span class="panel-step">Step 2</span>
+        <h3>Select Symptoms <span id="symptom-pet-name"></span></h3>
+        <div class="symptom-search-wrap">
+          <input type="text" id="symptom-search" placeholder="🔍 Search symptoms..." />
+        </div>
+      </div>
+      <div class="symptom-count-bar">
+        <span id="selected-count">0</span> symptom(s) selected
+        <button class="clear-btn" onclick="clearSymptoms()">Clear All</button>
+      </div>
+      <div class="symptoms-grid" id="symptoms-grid">
+        <!-- Populated by JS -->
+      </div>
+      <div class="tool-actions">
+        <button class="btn-secondary" onclick="goBack()">← Change Pet</button>
+        <button class="btn-primary" onclick="runDiagnosis()" id="diagnose-btn">
+          <span class="btn-icon">🔬</span> Run Diagnosis
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Results -->
+    <div class="tool-panel" id="panel-results" style="display:none;">
+      <div class="panel-header">
+        <span class="panel-step">Step 3</span>
+        <h3>Diagnosis Results</h3>
+      </div>
+      <div id="results-content"></div>
+      <div class="tool-actions" style="margin-top:2rem;">
+        <button class="btn-secondary" onclick="goToSymptoms()">← Edit Symptoms</button>
+        <button class="btn-primary" onclick="restartDiagnosis()">🔄 New Diagnosis</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-panel" id="panel-loading" style="display:none;">
+      <div class="loader-paw">🐾</div>
+      <p>Analyzing symptoms...</p>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── ABOUT ──────────────────────────────────────────── -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-label">About</div>
+      <h2 class="section-title">Built for AI Lab</h2>
+      <p>PetPal is an expert system developed as an Artificial Intelligence laboratory project. It employs a <strong>Random Forest Classifier</strong> trained on a curated knowledge base of pet diseases, symptoms, severity levels, and care recommendations.</p>
+      <p>The system uses a <strong>rule + ML hybrid approach</strong> — the knowledge base encodes veterinary expertise, while the ML model learns symptom-disease correlations to rank predictions by confidence.</p>
+     
+    </div>
+    <div class="about-stats-panel">
+      <div class="astat"><div class="astat-num">100%</div><div class="astat-label">Training Accuracy</div></div>
+      <div class="astat"><div class="astat-num">34+</div><div class="astat-label">Disease Entries</div></div>
+      <div class="astat"><div class="astat-num">150</div><div class="astat-label">Decision Trees</div></div>
+      <div class="astat"><div class="astat-num">1020+</div><div class="astat-label">Training Samples</div></div>
+    </div>
+  </div>
+  <div class="disclaimer">
+    ⚠️ <strong>Disclaimer:</strong> PetPal is an educational expert system. Always consult a licensed veterinarian for professional diagnosis and treatment. This tool is not a substitute for professional veterinary advice.
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">🐾 PetPal</div>
+    <p>An AI Expert System for Pet Disease Diagnosis </p>
+  </div>
+</footer>
+
+<!-- ─── CHATBOT ────────────────────────────────────────── -->
+<div class="chatbot-wrapper" id="chatbot">
+  <div class="chat-bubble-btn" id="chat-toggle" onclick="toggleChat()">
+    <span class="chat-icon">💬</span>
+    <span class="chat-notification" id="chat-notif">1</span>
+  </div>
+  <div class="chat-window" id="chat-window">
+    <div class="chat-header">
+      <div class="chat-avatar">🐾</div>
+      <div class="chat-info">
+        <span class="chat-name">PetPal Assistant</span>
+        <span class="chat-status">● Online</span>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-msg bot">
+        <span class="msg-avatar">🐾</span>
+        <div class="msg-bubble">
+          Hi! 👋 I'm PetPal Assistant. Ask me about pet diseases, symptoms, vaccinations, diet, or anything pet health related!
+        </div>
+      </div>
+      <div class="chat-quick-btns" id="quick-btns">
+        <button onclick="sendQuick('How does this work?')">How does this work?</button>
+        <button onclick="sendQuick('Emergency tips')">Emergency tips</button>
+        <button onclick="sendQuick('Vaccination info')">Vaccination info</button>
+        <button onclick="sendQuick('Diet advice')">Diet advice</button>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button onclick="sendChat()" class="send-btn">➤</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
