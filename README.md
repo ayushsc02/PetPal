@@ -1,5 +1,10 @@
 # 🐾 PetPal — Pet Disease Diagnosis Expert System
 
+
+Project URL : http://13.206.96.229:5000/
+
+
+
 An AI-powered expert system for pet disease diagnosis built with Python, Flask, scikit-learn, and vanilla HTML/CSS/JS.
 
 ---
